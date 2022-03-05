@@ -5,7 +5,7 @@ The following document should be followed for anyone wishing to release tagbase-
 _old.version_ == **v0.2.0**
 _release.version_ == **v0.3.0**
 
-## Update release version
+# Update release version
 
 Change _old.version_ to _release.version_ in the following files.
 
@@ -15,7 +15,7 @@ Change _old.version_ to _release.version_ in the following files.
 
 Commit your changes to `main` branch.
 
-## Create a Tag for the Release
+# Create a Tag for the Release
 
 Create a tag with the following command (change the actual `release.version`)
 
