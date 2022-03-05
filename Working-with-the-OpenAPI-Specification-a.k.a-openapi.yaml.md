@@ -12,6 +12,20 @@ See [Swagger's Understanding the API-First Approach to Building Products](https:
 
 # Generating tagbase-server from openapi.yaml
 
+A [wide variety of tooling](https://openapi-generator.tech/) exists within the OAS ecosystem, which allows us to generate clients, servers, and documentation fairly easily.
 
+## Which framework?
+
+In the case of tagbase-server we use the [python-flask generator](https://openapi-generator.tech/docs/generators/python-flask) to produce the _server implementation_ of the OpenAPI specification hence... tagbase-server.
+
+[Flask](https://flask.palletsprojects.com/) is a lightweight [WSGI](https://wsgi.readthedocs.io/en/latest/what.html) web application framework which has become one of the most popular Python web application frameworks. It's simple programming design patterns, implemented through the [python-flask generator](https://openapi-generator.tech/docs/generators/python-flask) make for a clean, minimal, intuitive tagbase-server codebase.
+
+It should be noted that several alternative web application frameworks could be used to generate the tagbase-server implementation. For example, in the future [python-fastapi](https://openapi-generator.tech/docs/generators/python-fastapi) may becomes more appealing as the OpenAPI generator tooling matures from beta --> stable.
+
+## Why Python
+
+Put simply, the user and consumer communities targeted by tagbase-server are familiar with Python. Python and Flask therefore presents a very small learning curve for future tagbase-server users or developers. Again however, there is really no reason why tagbase-server couldn't be written (or generated) in Scala, or Kotlin or `${favorite programming language}`.
+
+To generate tagbase-server
 
 # Updating openapi.yaml
