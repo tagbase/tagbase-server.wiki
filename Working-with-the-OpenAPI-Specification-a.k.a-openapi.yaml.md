@@ -24,8 +24,23 @@ It should be noted that several alternative web application frameworks could be 
 
 ## Why Python
 
-Put simply, the user and consumer communities targeted by tagbase-server are familiar with Python. Python and Flask therefore presents a very small learning curve for future tagbase-server users or developers. Again however, there is really no reason why tagbase-server couldn't be written (or generated) in Scala, or Kotlin or `${favorite programming language}`.
+Put simply, the user and consumer communities targeted by tagbase-server are familiar with Python. Python and Flask therefore presents a very small learning curve for future tagbase-server users or developers. Again however, there is really no reason why tagbase-server couldn't be written (or generated) in Scala, or Kotlin or `${insert favorite programming language}`.
 
-To generate tagbase-server
+## Generating tagbase-server
+
+* Install [openapi-generator](https://openapi-generator.tech/docs/installation)
+
+```bash
+#clone if you haven't already
+$ git clone https://github.com/tagbase/tagbase-server && cd tagbase-server
+# generate the python-flask server
+$ openapi-generator-cli generate -g python-flask -i openapi.yaml -o tagbase_server --additional-properties packageName=tagbase_server
+```
+
+The tool output will indicate any warnings or errors. Now is a good time to pay attention to them and resolve any anomalies. Once you are satisfied, you will now see the updated Flask server implementation in [tagbase-server/tagbase_server](https://github.com/tagbase/tagbase-server/tree/main/tagbase_server)
+
+## CAUTION: Overwriting existing files
+
+In particular every time you generate tagbase-server using the above commands, it will overwrite, in particular [ingest_controller.py](tagbase_server/tagbase_server/controllers/ingest_controller.py) which contains the actual Python logic for performing data ingestion into PostgreSQL. **It is therefore imperative**, that you carefully cherry pick your code from source code management to ensure you retain backwards compatibility.
 
 # Updating openapi.yaml
