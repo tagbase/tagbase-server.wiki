@@ -44,3 +44,9 @@ The tool output will indicate any warnings or errors. Now is a good time to pay 
 In particular every time you generate tagbase-server using the above commands, it will overwrite, in particular [ingest_controller.py](tagbase_server/tagbase_server/controllers/ingest_controller.py) which contains the actual Python logic for performing data ingestion into PostgreSQL. **It is therefore imperative**, that you carefully cherry pick your code from source code management to ensure you retain backwards compatibility.
 
 # Updating openapi.yaml
+
+It is inevitable that future changes will be made to [openapi.yaml](https://github.com/tagbase/tagbase-server/blob/main/openapi.yaml). Here are some things to take into mind.
+
+* Save yourself some hassle and use [https://editor.swagger.io/](https://editor.swagger.io/) to sanity check your OpenAPI changes.
+* The [lint-openapi target of .github/workflows/build.yml](https://github.com/tagbase/tagbase-server/blob/main/.github/workflows/build.yml) will always catch any OpenAPI linting or validation errors. It is therefore strongly recommended that you use [IBM/openapi-validator](https://github.com/IBM/openapi-validator) to sanity check your code before you touch anything else or progress any further.
+* Once openapi-validator checks pass, go ahead and regenerate the tagbase-server implementation using
