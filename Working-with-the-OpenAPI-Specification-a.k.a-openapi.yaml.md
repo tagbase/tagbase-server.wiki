@@ -50,6 +50,7 @@ It is inevitable that future changes will be made to [openapi.yaml](https://gith
 * Save yourself some hassle and use [https://editor.swagger.io/](https://editor.swagger.io/) to sanity check your OpenAPI changes.
 * The [lint-openapi target of .github/workflows/build.yml](https://github.com/tagbase/tagbase-server/blob/main/.github/workflows/build.yml) will always catch any OpenAPI linting or validation errors. It is therefore strongly recommended that you use [IBM/openapi-validator](https://github.com/IBM/openapi-validator) to sanity check your code before you touch anything else or progress any further. You can run it as follows
 ```bash
-$ lint-openapi --ruleset tagbase-server-openapi-rules.yaml openapi.yaml
+$ lint-openapi openapi.yaml
 ```
+N.B. A custom rules file exists in [.spectral.yaml](https://github.com/tagbase/tagbase-server/blob/main/.spectral.yaml). This should be considered when determining compliance with IBM's OpenAPI quality of standard.
 * Once openapi-validator checks pass, go ahead and [regenerate the tagbase-server implementation](#generating-tagbase-server).
