@@ -12,6 +12,7 @@ Change _old.version_ to _release.version_ in the following files.
 * [README.md](https://github.com/tagbase/tagbase-server/blob/main/README.md)
 * [openapi.yaml](https://github.com/tagbase/tagbase-server/blob/main/openapi.yaml)
 * [tagbase_server/tagbase_server/openapi/openapi.yaml](https://github.com/tagbase/tagbase-server/blob/main/tagbase_server/tagbase_server/openapi/openapi.yaml)
+* [setup.py](https://github.com/tagbase/tagbase-server/blob/main/tagbase_server/setup.py)
 
 Commit your changes to `main` branch.
 
