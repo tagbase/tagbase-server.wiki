@@ -28,7 +28,15 @@ Put simply, the user and consumer communities targeted by tagbase-server are fam
 
 ## Generating tagbase-server
 
+### CAUTION: Overwriting existing files
+
+In particular every time you generate tagbase-server using the above commands, it will overwrite, in particular [ingest_controller.py](tagbase_server/tagbase_server/controllers/ingest_controller.py) which contains the actual Python logic for performing data ingestion into PostgreSQL. **It is therefore imperative**, that you carefully cherry pick your code from source code management to ensure you retain backwards compatibility.
+
+### Prerequisites
+
 * Install [openapi-generator](https://openapi-generator.tech/docs/installation)
+
+### Generation
 
 ```bash
 #clone if you haven't already
@@ -38,10 +46,6 @@ $ openapi-generator-cli generate -g python-flask -i openapi.yaml -o tagbase_serv
 ```
 
 The tool output will indicate any warnings or errors. Now is a good time to pay attention to them and resolve any anomalies. Once you are satisfied, you will now see the updated Flask server implementation in [tagbase-server/tagbase_server](https://github.com/tagbase/tagbase-server/tree/main/tagbase_server)
-
-## CAUTION: Overwriting existing files
-
-In particular every time you generate tagbase-server using the above commands, it will overwrite, in particular [ingest_controller.py](tagbase_server/tagbase_server/controllers/ingest_controller.py) which contains the actual Python logic for performing data ingestion into PostgreSQL. **It is therefore imperative**, that you carefully cherry pick your code from source code management to ensure you retain backwards compatibility.
 
 # Updating openapi.yaml
 
