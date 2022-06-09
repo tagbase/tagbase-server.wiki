@@ -42,7 +42,7 @@ In particular every time you generate tagbase-server using the above commands, i
 #clone if you haven't already
 $ git clone https://github.com/tagbase/tagbase-server && cd tagbase-server
 # generate the python-flask server
-$ openapi-generator-cli generate -g python-flask -i openapi.yaml -o tagbase_server --additional-properties packageName=tagbase_server
+$ openapi-generator generate -g python-flask -i openapi.yaml -o tagbase_server --additional-properties packageName=tagbase_server
 ```
 
 The tool output will indicate any warnings or errors. Now is a good time to pay attention to them and resolve any anomalies. Once you are satisfied, you will now see the updated Flask server implementation in [tagbase-server/tagbase_server](https://github.com/tagbase/tagbase-server/tree/main/tagbase_server)
