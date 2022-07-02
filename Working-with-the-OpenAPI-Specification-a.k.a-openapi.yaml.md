@@ -30,7 +30,7 @@ Put simply, the user and consumer communities targeted by tagbase-server are fam
 
 ### CAUTION: Overwriting existing files
 
-In particular every time you generate tagbase-server using the above commands, it will overwrite, in particular [ingest_controller.py](tagbase_server/tagbase_server/controllers/ingest_controller.py) which contains the actual Python logic for performing data ingestion into PostgreSQL. **It is therefore imperative**, that you carefully cherry pick your code from source code management to ensure you retain backwards compatibility.
+In particular every time you generate tagbase-server using the above commands, it will overwrite, in particular [all controllers](https://github.com/tagbase/tagbase-server/tree/main/tagbase_server/tagbase_server/controllers) which contains Python logic for a variety of user-facing operations. **It is therefore imperative**, that you carefully cherry pick your code from source code management to ensure you retain backwards compatibility.
 
 ### Prerequisites
 
