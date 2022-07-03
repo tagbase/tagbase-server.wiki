@@ -32,11 +32,13 @@ If you don't already have one, [create a Slack workspace](https://slack.com/help
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/app_manifest.png?raw=true)
 
 Add features and functionality; always save your work so it doesn't get lost!
+
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/display_info.png?raw=true)
 
 If you wish, you can grab the [Tagbase logo](https://raw.githubusercontent.com/tagbase/tagbase.github.io/master/images/tagbase.jpg)
 
 Note the App Credentials
+
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/app_creds.png?raw=true)
 
 You need to add at least one feature or **permission scope** before you can install your app. Until you do that the _Install to Workspace_ button will be grey as follows, Simply follow the **permission scope** hyperlink
