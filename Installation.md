@@ -1,4 +1,6 @@
-**We strongly recommend running the tagbase-server stack with Docker.**
+# Download
+
+Simply grab the most recent version from our [public release site](https://github.com/tagbase/tagbase-server/releases). You can then run the softwate stack in one of two ways. **We strongly recommend running the tagbase-server stack with Docker.**
 
 # Running with Docker
 
