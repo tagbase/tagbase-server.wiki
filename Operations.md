@@ -27,7 +27,7 @@ tagbase-server can be (optionally) very easily configured to post real-time noti
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/select_workspace.png?raw=true)
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/app_manifest.png?raw=true)
 
-3. Add features and functionality
+3. Add features and functionality; always save your work so it doesn't get lost!
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/display_info.png?raw=true)
 
 If you wish, you can grab the [Tagbase logo](https://raw.githubusercontent.com/tagbase/tagbase.github.io/master/images/tagbase.jpg)
