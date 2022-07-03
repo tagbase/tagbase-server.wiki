@@ -9,8 +9,28 @@ It is written primarily for **system administrators** rather than developers or 
 # Features
 
 ## Logging
+tagbase-server uses a very traditional logging convention where application, HTTP server events and logs are captured. Upon initialization, the tagbase-server stack will begin to capture events and log them _in the application container_. If this were all that were configured then these logs would be lost if the tagbase-server application container were destroyed! Don't worry, keep reading below.
+
+With log preservation in mind, we therefore configured a volume mount within the [docker-compose.yml configuration file](https://github.com/tagbase/tagbase-server/blob/main/docker-compose.yml#L53-L54) which persists an exact copy of the logging artifacts to the physical host machine running tagbase-server virtual host. See below for more details on the logging artifacts.
+
+### What are the log artifacts
+
+When you start tagbase-server, on the physical host machine you will now see a `logs` directory which contains
+
+```
+logs % tree
+.
+├── gunicorn_access_log.txt        <<<<< gunicorn WSGI HTTP server access requests
+├── gunicorn_error_log.txt         <<<<< gunicorn WSGI HTTP server errors
+└── tagbase_server_log.txt         <<<<< tagbase-server Flask application logs
+```
+
+This log separation is aimed to provide an intuitive and simple mechanism for understanding how tagbase-server is being used, what the application is being asked to do, how it is doing it and maybe most importantly what is going wrong!
+
+If you have suggestions or requests concerning logging, please [open an issue](https://github.com/tagbase/tagbase-server/issues).
 
 ## TagbaseDB Backup and Recovery
+
 
 ## Real-time notifications
 tagbase-server can be (optionally) very easily configured to post real-time notifications to a [Slack](https://slack.com/) workspace channel. With Slack now being the defacto workplace messaging platform, integration with tagbase-server can really streamline operations tasks because
