@@ -74,7 +74,7 @@ http://0.0.0.0:5433/v0.7.0/ingest/etuff?granule_id=1234&file=file%3A%2F%2F%2Fusr
 
 **N.B.** The REST server is capable of ingesting data over `file`, `ftp`, `http` and `https` protocols.
 
-### pgAdmin
+## pgAdmin
 
 Navigate to [http://0.0.0.0:5434/browser/](http://0.0.0.0:5434/browser/) and enter
 
@@ -92,7 +92,7 @@ You can now:
 
 On the left hand side navigation panel, you will now see the persistent connection to the tagbase database.
 
-#### Generating Meterialized views
+### Generating Materialized views
 
 Upon successful ingestion of files into Tagbase, you are required to generate materialized views in order to
 access the 'application ready' tagbase data.
@@ -106,7 +106,7 @@ extend the concept of database views; virtual tables which represent data of the
 to the next level that allows views to store data physically, and we call those views materialized views.
 A materialized view caches the result of a complex expensive query and then allows you to refresh this result periodically.
 
-You can generate the Tagbase materialized views by opening [tagbase-materialized-views.sql](https://github.com/tagbase/tagbase-server/blob/main/services/postgres/sqldb/tagbase-materialized-views.sql)
+You can generate the Tagbase materialized views by opening [tagbase-materialized-views.sql](https://github.com/tagbase/tagbase-server/blob/main/services/postgres/tagbase-materialized-views.sql)
 
 ... and executing the contents as a query within the pgAdmin4 Query Tool.
 
@@ -114,6 +114,6 @@ Similar to the ingestion and migration routines, generation of the materialized 
 
 **N.B.** It should be noted that materialized views can only be generated once... this process should not be executed every time a file is ingested!
 
-## Running Manually
+# Running Manually
 
 See https://wiki.earthdata.nasa.gov/display/OIIP/Manual+Installation+of+tagbase-server
