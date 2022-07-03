@@ -36,9 +36,12 @@ If you wish, you can grab the [Tagbase logo](https://raw.githubusercontent.com/t
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/app_creds.png?raw=true)
 
 5. You need to add at least one feature or **permission scope** before you can install your app. Until you do that the _Install to Workspace_ button will be grey as follows, Simply follow the **permission scope** hyperlink
+
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/install_app.png?raw=true)
+
 Add the following scopes to the **Scopes** section
-https://github.com/tagbase/tagbase.github.io/blob/master/images/set_scopes.png?raw=true
+
+![](https://github.com/tagbase/tagbase.github.io/blob/master/images/set_scopes.png?raw=true)
 
 6. The _Install to Workspace_ button will now be green so click it and add the app to the relevant channel you created earlier.
 
