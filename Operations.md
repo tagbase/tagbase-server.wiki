@@ -49,6 +49,10 @@ Add the following scopes to the **Scopes** section
 
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/set_scopes.png?raw=true)
 
+Once you do this you will be rewarded with a **OAUTH TOKEN** as below. Make note of the one you generate as you will use it later on.
+
+![](https://github.com/tagbase/tagbase.github.io/blob/master/images/oauth_token.png?raw=true)
+
 The _Install to Workspace_ button will now be green so click it and add the app to the relevant channel you created earlier.
 
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/post_where.png?raw=true)
