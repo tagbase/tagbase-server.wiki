@@ -22,9 +22,11 @@ Once you've acquired the tagbase-server source code on your workstation, you nee
 $ cd tagbase-server
 ```
 
-## Deployment
+## Configuration Management
 
-**N.B.** Due to the size of the input datasets we ingest into tagbase-server, it is essential that the container running the service has sufficient available memory. **We advise 8GiB**.
+### Ensure Docker has enough memory
+
+**N.B.** Due to the size of the input datasets we ingest into tagbase-server, it is essential that the container running the service has sufficient available memory. **8GiB should be sufficient however you are strongly encouraged to experiment as more memory may be required.**.
 
 [See this for Mac](https://docs.docker.com/docker-for-mac/#memory):
 
@@ -34,7 +36,24 @@ $ cd tagbase-server
 
 ***Memory - Change the amount of memory the Docker for Windows Linux VM uses***
 
-Once sufficient memory is available, to orchestrate and deploy the Tagbase services execute the following from this root directory:
+### docker-compose configuration
+
+tagbase-server relies on one simple [docker-compose configuration file named .env](https://docs.docker.com/compose/environment-variables/#the-env-file). **You must create this file in the same directory as [docker-compose.yml](https://github.com/tagbase/tagbase-server/blob/main/docker-compose.yml) before you can deploy the tagbase-server stack**. Here is an example of the required `.env` configuration
+
+```bash
+PGADMIN_DEFAULT_EMAIL=tagtuna@gmail.com
+PGADMIN_DEFAULT_PASSWORD=tagbase
+POSTGRES_PASSWORD=tagbase                   <<<<<<<<< if you wish to change this, see note 1 below
+POSTGRES_PORT=5432
+#SLACK_BOT_CHANNEL=tagbase-server
+#SLACK_BOT_TOKEN=...                        <<<<<<<<< please see note 2 below
+```
+**NOTE 1**: The default password can be changed here but is also needs to be changed in [tagbase_schema.sql](https://github.com/tagbase/tagbase-server/blob/main/services/postgres/tagbase_schema.sql#L12).
+**NOTE 2**: See documentation for [tagbase-server and Slack integration](https://github.com/tagbase/tagbase-server/wiki/Operations#real-time-notifications)
+
+## Deployment
+
+To orchestrate and deploy the Tagbase services execute the following from this root directory:
 
 ```bash
 $ docker-compose build
