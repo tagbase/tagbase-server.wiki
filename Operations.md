@@ -21,6 +21,7 @@ tagbase-server can be (optionally) very easily configured to post real-time noti
 
 1. If you don't already have one, [create a Slack workspace](https://slack.com/help/articles/206845317-Create-a-Slack-workspace)
 2. [Create and install an app](https://api.slack.com/apps); specifically follow the prompts
+![](https://github.com/tagbase/tagbase.github.io/blob/master/images/create_app.png?raw=true)
   - Add features and functionality
   - Install your app
 3. Configure tagbase-server with the the App credentials
