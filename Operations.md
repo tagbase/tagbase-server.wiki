@@ -65,7 +65,7 @@ postgres-data % tree -L 2
 18 directories, 7 files
 ```
 
-### DUPLICATING YOUR BACKUP
+### Duplicating your backup
 
 **We cannot stress enough how important it is to create another duplicate copy of the physical `postgres-data` and `logs` directories.** Ideally they would be stored on a separate physical machine or maybe in the cloud. It would be wise to back up these artifacts frequently to avoid data loss. For example, one could easily write a [cron job](https://www.man7.org/linux/man-pages/man8/cron.8.html) which uses [scp](https://www.man7.org/linux/man-pages/man1/scp.1.html) to duplicate the artifacts to another machine every hour. This will give you confidence, improve your operational readiness and give you a fighting chance of recovering quickly in a disaster recovery situation.
 
