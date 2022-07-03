@@ -31,6 +31,43 @@ If you have suggestions or requests concerning logging, please [open an issue](h
 
 ## TagbaseDB Backup and Recovery
 
+You will be glad to know that similar to how logs (see above) are streamed to a persistent volume claim on the physical host, so is all PostgreSQL data. A physical duplicate is created upon the PostgreSQL container initialization and is stored on the physical host in a directory named `postgres-data` which contains similar to the following...
+
+```
+postgres-data % tree -L 2
+.
+└── pgdata
+    ├── PG_VERSION
+    ├── base
+    ├── global
+    ├── pg_commit_ts
+    ├── pg_dynshmem
+    ├── pg_hba.conf
+    ├── pg_ident.conf
+    ├── pg_logical
+    ├── pg_multixact
+    ├── pg_notify
+    ├── pg_replslot
+    ├── pg_serial
+    ├── pg_snapshots
+    ├── pg_stat
+    ├── pg_stat_tmp
+    ├── pg_subtrans
+    ├── pg_tblspc
+    ├── pg_twophase
+    ├── pg_wal
+    ├── pg_xact
+    ├── postgresql.auto.conf
+    ├── postgresql.conf
+    ├── postmaster.opts
+    └── postmaster.pid
+
+18 directories, 7 files
+```
+
+### DUPLICATING YOUR BACKUP
+
+**We cannot stress enough how important it is to create another duplicate copy of the physical `postgres-data` and `logs` directories.** Ideally they would be stored on a separate physical machine or maybe in the cloud. It would be wise to back up these artifacts frequently to avoid data loss. For example, one could easily write a [cron job](https://www.man7.org/linux/man-pages/man8/cron.8.html) which uses [scp](https://www.man7.org/linux/man-pages/man1/scp.1.html) to duplicate the artifacts to another machine every hour. This will give you confidence, improve your operational readiness and give you a fighting chance of recovering quickly in a disaster recovery situation.
 
 ## Real-time notifications
 tagbase-server can be (optionally) very easily configured to post real-time notifications to a [Slack](https://slack.com/) workspace channel. With Slack now being the defacto workplace messaging platform, integration with tagbase-server can really streamline operations tasks because
