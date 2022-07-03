@@ -39,4 +39,6 @@ If you wish, you can grab the [Tagbase logo](https://raw.githubusercontent.com/t
 
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/install_app.png?raw=true)
 
+**N.B.** You need to add at least one feature or [permission scope](https://api.slack.com/apps/A03NH6K5S01/oauth?) to install your app.
+
 6. Configure tagbase-server with the the App credentials
