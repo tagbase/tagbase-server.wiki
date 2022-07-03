@@ -27,8 +27,11 @@ tagbase-server can be (optionally) very easily configured to post real-time noti
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/app_manifest.png?raw=true)
 3. Add features and functionality
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/display_info.png?raw=true)
+
 If you wish, you can grab the [Tagbase logo](https://raw.githubusercontent.com/tagbase/tagbase.github.io/master/images/tagbase.jpg)
+
 4. Note the App Credentials
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/app_creds.png?raw=true)
 5. Install your app
-3. Configure tagbase-server with the the App credentials
+![](https://github.com/tagbase/tagbase.github.io/blob/master/images/install_app.png?raw=true)
+6. Configure tagbase-server with the the App credentials
