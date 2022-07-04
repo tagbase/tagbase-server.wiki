@@ -51,6 +51,7 @@ POSTGRES_PORT=5432
 #SLACK_BOT_TOKEN=...                        <<<<<<<<< please see note 2 below
 ```
 **NOTE 1**: The default password can be changed here but is also needs to be changed in [tagbase_schema.sql](https://github.com/tagbase/tagbase-server/blob/main/services/postgres/tagbase_schema.sql#L12).
+
 **NOTE 2**: See documentation for [tagbase-server and Slack integration](https://github.com/tagbase/tagbase-server/wiki/Operations#real-time-notifications)
 
 ## Deployment
