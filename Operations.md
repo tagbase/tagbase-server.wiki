@@ -147,3 +147,26 @@ If everything went well you will see something similar to the following
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/sample_msg.png?raw=true)
 
 ### Configure tagbase-server with the the App credentials
+
+Simply add the following parameters to the `.env` configuration file
+1. `SLACK_BOT_TOKEN`   - OAUTH token (from above)
+2. `SLACK_BOT_CHANNEL` - Slack channel you wish to post your messages to
+
+## Logging in to PostgreSQL container
+
+Obtain the container identifier
+
+```
+tagbase-server % docker ps
+CONTAINER ID   IMAGE                           COMMAND                  CREATED         STATUS                   PORTS                                     NAMES
+...
+3962ed298641   tagbase-server_postgres         "docker-entrypoint.s…"   2 minutes ago   Up 2 minutes (healthy)   0.0.0.0:5432->5432/tcp                    tagbase-server_postgres_1
+```
+
+SSH into the container
+
+```
+docker exec -it 3962ed298641 /bin/bash
+```
+
+You can now access PostgreSQL...
