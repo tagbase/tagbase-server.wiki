@@ -152,7 +152,7 @@ Simply add the following parameters to the `.env` configuration file
 1. `SLACK_BOT_TOKEN`   - OAUTH token (from above)
 2. `SLACK_BOT_CHANNEL` - Slack channel you wish to post your messages to
 
-## Logging in to PostgreSQL container
+# Logging in to PostgreSQL container
 
 Obtain the container identifier
 
@@ -169,4 +169,4 @@ SSH into the container
 docker exec -it 3962ed298641 /bin/bash
 ```
 
-You can now access PostgreSQL...
+You can now access PostgreSQL via the [psql interactive terminal](https://www.postgresql.org/docs/current/app-psql.html).
