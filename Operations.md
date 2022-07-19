@@ -170,3 +170,5 @@ docker exec -it 3962ed298641 /bin/bash
 ```
 
 You can now access PostgreSQL via the [psql interactive terminal](https://www.postgresql.org/docs/current/app-psql.html).
+
+To access _any other PostgreSQL database_ you can simply use the _-h_ (hostname) parameters.
