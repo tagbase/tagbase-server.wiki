@@ -1,6 +1,6 @@
 # Download
 
-Simply grab the most recent version from our [public release site](https://github.com/tagbase/tagbase-server/releases). You can then run the softwate stack in one of two ways. **We strongly recommend running the tagbase-server stack with Docker.**
+Simply grab the most recent version from our [public release site](https://github.com/tagbase/tagbase-server/releases). You can then run the software stack in one of two ways. **We strongly recommend running the tagbase-server stack with Docker.**
 
 # Running with Docker
 
@@ -16,7 +16,7 @@ See below for prerequisite installation requirements.
 * [Git](https://git-scm.com/downloads)
 * [Docker](https://www.docker.com/products/docker-desktop)
 
-Either [download tabase-server](https://github.com/tagbase/tagbase-server/raw/master/tagbase-server-master.zip) OR clone the source code with Git
+Either [download the latest release of tabase-server](https://github.com/tagbase/tagbase-server/releases) OR clone the source code with Git
 
 Once you've acquired the tagbase-server source code on your workstation, you need to navigate to the source root directory e.g.
 
@@ -136,6 +136,6 @@ Similar to the ingestion and migration routines, generation of the materialized 
 
 **N.B.** It should be noted that materialized views can only be generated once... this process should not be executed every time a file is ingested!
 
-# Running Manually
+# Running Manually (To be updated)
 
-See https://wiki.earthdata.nasa.gov/display/OIIP/Manual+Installation+of+tagbase-server
+See https://wiki.earthdata.nasa.gov/display/OIIP/Manual+Installation+of+tagbase-server (Link not active right now)
