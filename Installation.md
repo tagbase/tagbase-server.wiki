@@ -89,7 +89,7 @@ ingestion of some sample `eTUFF-sailfish-117259.txt` data present on the server.
 using curl...
 
 ```bash
-% curl -X GET --insecure -u tagbase:tagbase --header 'Accept: application/json' 'https://localhost/tagbase_server/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt'
+% curl -X GET --insecure -u tagbase:tagbase --header 'Accept: application/json' 'https://localhost/tagbase/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt'
 
 {
   "code": "200",
@@ -101,7 +101,7 @@ using curl...
 ...or using a Request URL
 
 ```bash
-https://localhost/tagbase_server/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt
+https://localhost/tagbase/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt
 ```
 
 **N.B.** The REST server is capable of ingesting data over `file`, `ftp`, `http` and `https` protocols.
