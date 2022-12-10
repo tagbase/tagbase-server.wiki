@@ -88,13 +88,19 @@ ingestion of some sample `eTUFF-sailfish-117259.txt` data present on the server.
 using curl...
 
 ```bash
-curl -X GET --header 'Accept: application/json' 'http://0.0.0.0:5433/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt'
+% curl -X GET --insecure -u tagbase:tagbase --header 'Accept: application/json' 'https://localhost/tagbase_server/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt'
+
+{
+  "code": "200",
+  "elapsed": "0.05",
+  "message": "Asynchronously ingesting 1 file(s) into Tagbase DB."
+}
 ```
 
 ...or using a Request URL
 
 ```bash
-http://0.0.0.0:5433/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt
+https://localhost/tagbase_server/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt
 ```
 
 **N.B.** The REST server is capable of ingesting data over `file`, `ftp`, `http` and `https` protocols.
