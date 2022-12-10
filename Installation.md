@@ -15,6 +15,7 @@ See below for prerequisite installation requirements.
 
 * [Git](https://git-scm.com/downloads)
 * [Docker](https://www.docker.com/products/docker-desktop)
+* [Docker Compose](https://docs.docker.com/compose/install/)
 
 Either [download the latest release of tabase-server](https://github.com/tagbase/tagbase-server/releases) OR clone the source code with Git
 
