@@ -44,12 +44,12 @@ $ cd tagbase-server
 tagbase-server relies on one simple [docker-compose configuration file named .env](https://docs.docker.com/compose/environment-variables/#the-env-file). **You must create this file in the same directory as [docker-compose.yml](https://github.com/tagbase/tagbase-server/blob/main/docker-compose.yml) before you can deploy the tagbase-server stack**. Here is an example of the required `.env` configuration
 
 ```bash
-PGADMIN_DEFAULT_EMAIL=tagtuna@gmail.com
-PGADMIN_DEFAULT_PASSWORD=tagbase
-POSTGRES_PASSWORD=tagbase                   <<<<<<<<< if you wish to change this, see note 1 below
-POSTGRES_PORT=5432
-#SLACK_BOT_CHANNEL=tagbase-server
-#SLACK_BOT_TOKEN=...                        <<<<<<<<< please see note 2 below
+PGADMIN_DEFAULT_EMAIL=...
+PGADMIN_DEFAULT_PASSWORD=...
+POSTGRES_PASSWORD=...                <<<<<<<<< if you wish to change this, see note 1 below
+POSTGRES_PORT=...
+#SLACK_BOT_CHANNEL=..
+#SLACK_BOT_TOKEN=...                 <<<<<<<<< please see note 2 below
 ```
 **NOTE 1**: The default password can be changed here but is also needs to be changed in [tagbase_schema.sql](https://github.com/tagbase/tagbase-server/blob/main/services/postgres/tagbase_schema.sql#L12).
 
@@ -89,8 +89,10 @@ ingestion of some sample `eTUFF-sailfish-117259.txt` data present on the server.
 using curl...
 
 ```bash
-% curl -X GET --insecure -u tagbase:tagbase --header 'Accept: application/json' 'https://localhost/tagbase/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt'
-
+curl -X GET --insecure -u tagbase:tagbase --header 'Accept: application/json' 'https://localhost/tagbase/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt'
+```
+..,. result
+```bash
 {
   "code": "200",
   "elapsed": "0.05",
@@ -108,7 +110,7 @@ https://localhost/tagbase/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fd
 
 ## pgAdmin
 
-Navigate to [http://0.0.0.0:5434/browser/](http://0.0.0.0:5434/browser/) and enter
+Navigate to [https://localhost/pgadmin4](https://localhost/pgadmin4) and enter
 
 **username** ***tagbase***
 **password** ***tagbase***
@@ -120,7 +122,7 @@ You can now:
 * Connection Tab --> Host name/address: postgres
 * Connection Tab --> Port: 5432
 * Connection Tab --> Maintenance database: postgres
-* Connection Tab --> Username: tagbase
+* Connection Tab --> Username: ...
 
 On the left hand side navigation panel, you will now see the persistent connection to the tagbase database.
 
