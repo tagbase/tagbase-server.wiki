@@ -8,7 +8,7 @@ This page provides details the tagbase-server [system architecture](https://www.
 
 The diagram below represents the system architecture as of `v0.8.0`.
 
-![tagbase-server system architecture](https://user-images.githubusercontent.com/1165719/154856251-a775ba86-a950-472e-b686-150306b012e9.png)
+![tagbase-server system architecture](https://raw.githubusercontent.com/tagbase/tagbase.github.io/master/images/docker-compose.png)
 
 N.B. This diagram was generated using [docker-compose-diagram](https://github.com/skonik/docker-compose-diagram).
 ```bash
