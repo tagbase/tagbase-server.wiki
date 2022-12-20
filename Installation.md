@@ -100,7 +100,7 @@ Navigate to [https://localhost/docs/](https://localhost/docs/) to see the landin
 
 **N.B.** The REST server is capable of ingesting data via GET (over `file`, `ftp`, `http` and `https` protocols) and via POST (.txt and binary files e.g. .zip, etc.)
 
-[See here for more information on ingestion patterns]().
+[See here for more information on ingestion patterns](https://github.com/tagbase/tagbase-server/wiki/Ingestion-and-Access-Patterns).
 
 ## pgAdmin
 
