@@ -20,3 +20,14 @@ tagbase-server uses the powerful [patool](https://pypi.org/project/patool/) libr
 
 ## Submit multiple files at once
 As mentioned above, tagbase-server is capable of ingesting multiple files in parallel. It does this by using the powerful and lightweight [parmap](https://pypi.org/project/parmap/) library which utilizes as many processor cores as possible to perform parallel ingestion.
+
+## Example POST
+
+```
+curl -X 'POST' \
+  'https://XXX.XXX.XXX.XXX/tagbase/api/v0.7.0/ingest?notes=New%20notes&type=etuff&version=1&filename=159903_2012_117464_eTUFF.txt' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: text/plain' \
+  -u ...:... --insecure -T 159903_2012_117464_eTUFF.txt
+```
+N.B. Ensure that you have the correct IP/DNS and username/password.
