@@ -61,10 +61,10 @@ To orchestrate and deploy the Tagbase services execute the following from this r
 
 ```bash
 # N.B. Make sure you make the relevant substitutions for the ENV VARS below
-$ docker-compose build --build-arg POSTGRES_PASSWORD="${POSTGRES_PASSWORD}" --build-arg POSTGRES_PORT="${POSTGRES_PORT}"
+docker-compose build --build-arg POSTGRES_PASSWORD="${POSTGRES_PASSWORD}" --build-arg POSTGRES_PORT="${POSTGRES_PORT}"
 
 # Now deploy the composition
-$ docker-compose up
+docker-compose up
 ```
 
 After a short while, you will now have a running docker composition comprising tagbase-sever (main branch), [PostgreSQL 14.X](https://www.postgresql.org) and [pgAdmin4](https://www.pgadmin.org).
