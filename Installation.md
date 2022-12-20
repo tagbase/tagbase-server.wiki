@@ -67,47 +67,40 @@ docker-compose build --build-arg POSTGRES_PASSWORD="${POSTGRES_PASSWORD}" --buil
 # Now deploy the composition
 docker-compose up
 ```
+N.B. you can run with `-d` to disconnect from running processes
 
-After a short while, you will now have a running docker composition comprising tagbase-sever (main branch), [PostgreSQL 14.X](https://www.postgresql.org) and [pgAdmin4](https://www.pgadmin.org).
+After a short while, you will see now have a running docker composition comprising the following stack
 
-See below for accessing the Web Applications.
+```
+docker ps
+...
+CONTAINER ID   IMAGE                           COMMAND                  CREATED          STATUS                    PORTS                                              NAMES
+7eebb8b7b993   tagbase-server-nginx            "/docker-entrypoint.…"   14 minutes ago   Up 14 minutes             0.0.0.0:81->81/tcp, 80/tcp, 0.0.0.0:443->443/tcp   tagbase-server-nginx-1
+1c4eb8354030   tagbase-server-tagbase_server   "gunicorn tagbase_se…"   14 minutes ago   Up 14 minutes             5433/tcp                                           tagbase-server-tagbase_server-1
+d91fb770abf1   tagbase-server-docker-cron      "./entrypoint.sh"        14 minutes ago   Up 14 minutes                                                                tagbase-server-docker-cron-1
+3d3f07463f02   dpage/pgadmin4:6.17             "/entrypoint.sh"         14 minutes ago   Up 14 minutes             80/tcp, 443/tcp, 5434/tcp                          tagbase-server-pgadmin4-1
+f62787c8157e   tagbase-server-postgres         "docker-entrypoint.s…"   14 minutes ago   Up 14 minutes (healthy)   0.0.0.0:5432->5432/tcp                             tagbase-server-postgres-1
+```
 
 To stop the docker-compose deployment, simply open a new terminal, navigate to the tagbase-server root directory and execute
 ```
-$ docker-compose stop
+docker-compose stop
 ```
 You will see the services graciously shutdown.
 
 ## Tagbase Server
 
-**N.B.** The URI's below may alternate between ***localhost*** and ***0.0.0.0*** depending on whether your workstation is Windows (localhost) or Linux/Mac (0.0.0.0)
+Navigate to [https://localhost/docs/](https://localhost/docs/) to see the landing page. From here you can find hyperlinks to
 
-Navigate to `http://localhost:5433/${version}/ui/` to see the tagbase-server UI running.
-**It will really help for you to read the API documentation provided in the Web Application.**
-Using the `/ingest` API, you can execute the following commands to initiate a primitive test
-ingestion of some sample `eTUFF-sailfish-117259.txt` data present on the server.
+* [/docs](https://localhost/docs): visualize and interact with tagbase-server REST APIs.
+* [/pgadmin4](https://localhost/pgadmin4): administration and development platform for Tagbase PostgreSQL instances.
+* [/tagbase/${version}](https://localhost/tagbase/api/v0.7.0): REST API base path.
 
-using curl...
+**It should be noted that the OpenAPI specification is self-documenting. Reading it will really help as it fully explains how to ingest data via GET and POST and how to interact with tags ingested into tagbase-server.**
 
-```bash
-curl -X GET --insecure -u tagbase:tagbase --header 'Accept: application/json' 'https://localhost/tagbase/api/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt'
-```
-..,. result
-```bash
-{
-  "code": "200",
-  "elapsed": "0.05",
-  "message": "Asynchronously ingesting 1 file(s) into Tagbase DB."
-}
-```
+**N.B.** The REST server is capable of ingesting data via GET (over `file`, `ftp`, `http` and `https` protocols) and via POST (.txt and binary files e.g. .zip, etc.)
 
-...or using a Request URL
-
-```bash
-https://localhost/tagbase/api/v0.7.0/ingest?file=file%3A%2F%2F%2Fusr%2Fsrc%2Fapp%2Fdata%2FeTUFF-sailfish-117259.txt
-```
-
-**N.B.** The REST server is capable of ingesting data over `file`, `ftp`, `http` and `https` protocols.
+[See here for more information on ingestion patterns]().
 
 ## pgAdmin
 
