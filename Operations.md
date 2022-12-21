@@ -69,16 +69,16 @@ postgres-data % tree -L 2
 
 **We cannot stress enough how important it is to create another duplicate copy of the physical `postgres-data` and `logs` directories.** Ideally they would be stored on a separate physical machine or maybe in the cloud. It would be wise to back up these artifacts frequently to avoid data loss. For example, one could easily write a [cron job](https://www.man7.org/linux/man-pages/man8/cron.8.html) which uses [scp](https://www.man7.org/linux/man-pages/man1/scp.1.html) to duplicate the artifacts to another machine every hour. This will give you confidence, improve your operational readiness and give you a fighting chance of recovering quickly in a disaster recovery situation.
 
-## Real-time notifications
+## Real-time metadata anomaly notifications
 tagbase-server can be (optionally) very easily configured to post real-time notifications to a [Slack](https://slack.com/) workspace channel. With Slack now being the defacto workplace messaging platform, integration with tagbase-server can really streamline operations tasks because
-1. all tagbase errors are sent to a centralized Slack _channel_ which Admins can also join
+1. all tagbase **metadata** anomalies are sent to a centralized Slack _channel_ which Admins can also join
 2. events and associated notifications are sent in real-time and can be acted upon in a prompt fashion
-
-**The following steps will allow you to integrate tagbase-server and Slack**
 
 ### Prerequisite
 
-If you don't already have one, [create a Slack workspace](https://slack.com/help/articles/206845317-Create-a-Slack-workspace). Also create the channel you wish to use for Ops i.e. `tagbase-server-ops` or similar.
+If you don't already have one, [create a Slack workspace](https://slack.com/help/articles/206845317-Create-a-Slack-workspace). Also create the following two channels
+* **metadata_ops**: used to report metadata anomalies
+* **deploy_ops**: used to report (docker) deployment events
 
 ### Create and install an app
 
@@ -151,6 +151,17 @@ If everything went well you will see something similar to the following
 Simply add the following parameters to the `.env` configuration file
 1. `SLACK_BOT_TOKEN`   - OAUTH token (from above)
 2. `SLACK_BOT_CHANNEL` - Slack channel you wish to post your messages to
+
+## Real-time docker event notifications
+
+### Configure tagbase-server with the the Webhook credentials
+
+This can be very useful if administrators desire insight into **docker events**.
+
+1. Create a new channel (`deploy_ops`) in the existing Slack workspace
+1. Setup [an Incoming WebHook](https://my.slack.com/services/new/incoming-webhook) on the desired Slack workspace and obtain the WebHook URL.
+1. Simply add a `webhook` parameter to the `.env` configuration file with the value being the Webhook URL.
+1. Once `docker-compose up` is executed all docker events will now be sent to the Slack channel.
 
 # Logging in to PostgreSQL container
 
