@@ -49,7 +49,8 @@ PGADMIN_DEFAULT_PASSWORD=...
 POSTGRES_PASSWORD=...                <<<<<<<<< if you wish to change this, see note 1 below
 POSTGRES_PORT=...
 #SLACK_BOT_CHANNEL=..
-#SLACK_BOT_TOKEN=...                 <<<<<<<<< please see note 2 below
+#SLACK_BOT_TOKEN=...                 
+#webhook=...                         <<<<<<<<< please see note 2 below
 ```
 **NOTE 1**: The default password can be changed here but is also needs to be changed in [tagbase_schema.sql](https://github.com/tagbase/tagbase-server/blob/main/services/postgres/tagbase_schema.sql#L12).
 
