@@ -122,7 +122,7 @@ Invite your app to the channel specified above. Simply use the `@` in the channe
 
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/add_bot.png?raw=true)
 
-Send a test message to make sure everything is working fine.
+Send a test message to make sure everything is working fine. Note this operation will require working knowledge of Python (refer to the [Python Slack API ](https://github.com/slackapi/python-slack-sdk) for details).
 
 ```python
 import os
