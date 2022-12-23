@@ -82,7 +82,7 @@ If you don't already have one, [create a Slack workspace](https://slack.com/help
 
 ### Create and install an app
 
-[Create and install an app](https://api.slack.com/apps); specifically follow the prompts
+[Create and install an app](https://api.slack.com/apps); specifically follow the prompts (click on "Create an app" > "From an app manifest")
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/create_app.png?raw=true)
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/select_manifest.png?raw=true)
 ![](https://github.com/tagbase/tagbase.github.io/blob/master/images/select_workspace.png?raw=true)
