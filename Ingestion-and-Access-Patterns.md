@@ -4,6 +4,7 @@ In developing tagbase-server we have uncovered/realized some small but important
 # Tooling
 Before we discuss best practices related to data ingestion, let's first have a look at tooling.
 
+* [rsync](https://linux.die.net/man/1/rsync): a fast and extraordinarily versatile file copying tool. Further to [ISSUE-189](https://github.com/tagbase/tagbase-server/issues/189) we can now use rsync to copy data to a `staging` location and automate ingestion into TagbaseDB via tagbase-server's REST API.
 * [curl](https://curl.se/): an extremely popular and pervasive command line tool and library for transferring data with URLs. Available on most linux operating systems by default.
 * tagbase-server UI: available as part of the [tagbase-server docker composition](https://github.com/tagbase/tagbase-server/wiki/Installation#tagbase-server). The OpenAPI specification is **self-documenting** and the UI also provides examples of how to interact with the REST API via `curl` and via a browser URL bar.
 
@@ -20,6 +21,13 @@ tagbase-server uses the powerful [patool](https://pypi.org/project/patool/) libr
 
 ## Submit multiple files at once
 As mentioned above, tagbase-server is capable of ingesting multiple files in parallel. It does this by using the powerful and lightweight [parmap](https://pypi.org/project/parmap/) library which utilizes as many processor cores as possible to perform parallel ingestion.
+
+## Use rsync
+[ISSUE-189](https://github.com/tagbase/tagbase-server/issues/189) offers the ability to use `rsync` to copy data to a `staging` location. The data is then automatically ingested into TagbaseDB via tagbase-server's REST API
+
+```
+rsync -e "ssh -i ~/.ssh/etags_tagbase.txt" -a ./staging_data/* tagbase@162.13.162.49:/home/tagbase/tagbase-server/staging_data/
+```
 
 ## Example POST
 
