@@ -26,7 +26,7 @@ As mentioned above, tagbase-server is capable of ingesting multiple files in par
 [ISSUE-189](https://github.com/tagbase/tagbase-server/issues/189) offers the ability to use `rsync` to copy data to a `staging` location. The data is then automatically ingested into TagbaseDB via tagbase-server's REST API
 
 ```
-rsync -e "ssh -i ~/.ssh/etags_tagbase.txt" -a ./staging_data/* tagbase@162.13.162.49:/home/tagbase/tagbase-server/staging_data/
+rsync -e "ssh -i ~/.ssh/etags_tagbase.txt" -a ./staging_data/* tagbase@XXX.XXX.XXX.XXX:/home/tagbase/tagbase-server/staging_data/
 ```
 
 ## Example POST
