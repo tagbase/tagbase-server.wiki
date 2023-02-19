@@ -60,12 +60,13 @@ POSTGRES_PORT=...
 
 To orchestrate and deploy the Tagbase services execute the following from this root directory:
 
+_N.B. Make sure you make the relevant substitutions for the ENV VARS below_
 ```bash
-# N.B. Make sure you make the relevant substitutions for the ENV VARS below
 docker-compose build --build-arg POSTGRES_PASSWORD="${POSTGRES_PASSWORD}" --build-arg POSTGRES_PORT="${POSTGRES_PORT}" --build-arg NGINX_USER="${NGINX_USER}" --build-arg NGINX_PASS="${NGINX_PASS}"
+```
 
-
-# Now deploy the composition
+Now deploy the composition...
+```bash
 docker-compose up
 ```
 N.B. you can run with `-d` to disconnect from running processes
