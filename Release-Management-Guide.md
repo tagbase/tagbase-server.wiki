@@ -2,19 +2,16 @@
 
 The following document should be followed for anyone wishing to release tagbase-server. The guide provides a example release for tagbase-server **v0.3.0**. We therefore use the following variables
 
-_old.version_ == **v0.2.0**
-_release.version_ == **v0.3.0**
+_old.version_ == **v0.7.0**
+_release.version_ == **v0.8.0**
 
 # Update release version
 
-Change _old.version_ to _release.version_ in the following files.
+Change _old.version_ to _release.version_ as follows (works on macOS using `zsh`)
 
-* [README.md](https://github.com/tagbase/tagbase-server/blob/main/README.md)
-* [openapi.yaml](https://github.com/tagbase/tagbase-server/blob/main/openapi.yaml)
-* [tagbase_server/tagbase_server/openapi/openapi.yaml](https://github.com/tagbase/tagbase-server/blob/main/tagbase_server/tagbase_server/openapi/openapi.yaml)
-* [setup.py](https://github.com/tagbase/tagbase-server/blob/main/tagbase_server/setup.py)
-* [test_ingest_controller.py](https://github.com/tagbase/tagbase-server/blob/main/tagbase_server/tagbase_server/test/test_ingest_controller.py)
-* [test_tags_controller.py](https://github.com/tagbase/tagbase-server/blob/main/tagbase_server/tagbase_server/test/test_tags_controller.py)
+```
+grep -ilr 'v0.7.0' * | xargs -I@ sed -i '' 's/v0.7.0/v0.8.0/g' @
+```
 
 Commit your changes to `main` branch.
 
