@@ -56,6 +56,9 @@ POSTGRES_PORT=...
 
 **NOTE 2**: See documentation for [tagbase-server and Slack integration](https://github.com/tagbase/tagbase-server/wiki/Operations#real-time-notifications)
 
+### Specifying TLS Certificates
+See the relevant [documentation](https://github.com/tagbase/tagbase-server/wiki/Security#generating-tls-certs-non-production).
+
 ## Deployment
 
 To orchestrate and deploy the Tagbase services execute the following from this root directory:
