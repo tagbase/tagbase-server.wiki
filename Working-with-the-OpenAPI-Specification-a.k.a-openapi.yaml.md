@@ -57,5 +57,4 @@ It is inevitable that future changes will be made to [openapi.yaml](https://gith
 ```bash
 lint-openapi openapi.yaml
 ```
-N.B. A custom rules file exists in [.spectral.yaml](https://github.com/tagbase/tagbase-server/blob/main/.spectral.yaml). This should be considered when determining compliance with IBM's OpenAPI quality of standard.
 * Once openapi-validator checks pass, go ahead and [regenerate the tagbase-server implementation](#generating-tagbase-server).
