@@ -19,11 +19,15 @@ Commit your changes to `main` branch.
 
 Create a tag with the following command (change the actual `release.version`)
 
-```git tag -a <release.version> -m "Tag tagbase-server <release.version>"```
+```
+git tag -a <release.version> -m "Tag tagbase-server <release.version>"
+```
 
 Push the tag to remote upstream canonical Github server
 
-```git push --tags```
+```
+git push --tags
+```
 
 # Create Github release
 
