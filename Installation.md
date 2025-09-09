@@ -29,15 +29,11 @@ $ cd tagbase-server
 
 ### Ensure Docker has enough memory
 
-**N.B.** Due to the size of the input datasets we ingest into tagbase-server, it is essential that the container running the service has sufficient available memory. **8GiB should be sufficient however you are strongly encouraged to experiment as more memory may be required.**.
+**N.B.** Due to the size of the input datasets we ingest into tagbase-server, it is essential that the container running the service has sufficient available memory. **8GiB should be sufficient however you are strongly encouraged to experiment with memory management as more memory may be required depending on your workloads.**.
 
-[See this for Mac](https://docs.docker.com/docker-for-mac/#memory):
+[Memory settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#advanced):
 
-***MEMORY By default, Docker for Mac is set to use 2 GB runtime memory, allocated from the total available memory on your Mac. You can increase the RAM on the app to get faster performance by setting this number higher...***
-
-[For Windows](https://docs.docker.com/docker-for-windows/#advanced):
-
-***Memory - Change the amount of memory the Docker for Windows Linux VM uses***
+***Memory limit: By default, Docker Desktop is set to use up to 50% of your host's memory. To increase the RAM, set this to a higher number; to decrease it, lower the number.***
 
 ### docker-compose configuration
 
