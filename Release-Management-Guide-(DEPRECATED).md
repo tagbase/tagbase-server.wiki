@@ -1,3 +1,5 @@
+ℹ️ this documentation is superseded by https://github.com/tagbase/tagbase-server/blob/main/wiki/Release-Management.md
+
 # Release HOWTO
 
 The following document should be followed for anyone wishing to release tagbase-server. The guide provides a example release for tagbase-server **v0.3.0**. We therefore use the following variables
